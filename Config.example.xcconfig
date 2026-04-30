@@ -1,0 +1,18 @@
+//  Config.example.xcconfig
+//  PULSE
+//
+//  Template for local API secrets. Copy this file to `Config.xcconfig` (which
+//  is gitignored) and fill in the values. Then point the build setting
+//  `Configuration File` at it (Project → Info → Configurations) and add the
+//  required Info.plist key wiring described in the README.
+//
+//  IMPORTANT: every `=` between a key and value must NOT have a `$(...)`
+//  expansion that contains a `//` substring — Xcode treats `//` as a
+//  comment in xcconfig files. URLs with `https://` need a workaround: use
+//  the literal `$()` separator, e.g.  https:/$()/api.anthropic.com
+
+// Anthropic Claude API key (https://console.anthropic.com/settings/keys)
+ANTHROPIC_API_KEY = sk-ant-replace-me
+
+// Optional override of the model. Defaults to claude-sonnet-4-6 in code.
+ANTHROPIC_MODEL = claude-sonnet-4-6

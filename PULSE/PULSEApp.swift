@@ -2,7 +2,8 @@
 //  PULSEApp.swift
 //  PULSE
 //
-//  Created by Achraf Arabi on 30/4/2026.
+//  App entry point. Owns the User singleton, registers custom fonts (when
+//  bundled), and hands the scene over to RootView for routing.
 //
 
 import SwiftUI
@@ -10,23 +11,22 @@ import SwiftData
 
 @main
 struct PULSEApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @State private var user = User()
+    private let modelContainer: ModelContainer
+
+    init() {
+        // Best-effort font registration so Geist is picked up if the .otf files
+        // were dropped into Resources/Fonts/. Logs a warning if missing.
+        Fonts.registerBundledFontsIfNeeded()
+        self.modelContainer = ModelContainerSetup.makeContainer()
+    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(user)
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(modelContainer)
     }
 }
